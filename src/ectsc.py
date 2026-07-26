@@ -1,5 +1,5 @@
 
-""" EC tree - Tree Scan
+""" EC tree - SCan
     This is the one you run to find duplicates... """
 
 __version__ = "0.2.0"
@@ -165,8 +165,12 @@ def prioritize_candidates(lst_cand):
             nc = list(lst_cand[n])
             nc.insert(0, 0)
             lst_cand[n] = nc
-        for cand in lst_cand:
+        for cand in lst_cand:  # ToDo[] Candidates should be in a DB
             # some text adds p
+            if cand[1].find("ABC") > -1:
+                cand[0] += 100
+            if cand[1].find("RSTUVWXYZ") > -1:
+                cand[0] += 100
             if cand[1].find("Okay") > -1:
                 cand[0] += 10
             if cand[1].lower().find("serie") > -1:
@@ -177,10 +181,8 @@ def prioritize_candidates(lst_cand):
                 cand[0] += 10
             if cand[1].find("REF_") > -1:
                 cand[0] += 10
-            if cand[1].find("veracrypt1") > -1:
-                cand[0] += 100
-            if cand[1].find("veracrypt2") > -1:
-                cand[0] += -10
+            if cand[1].find("veracrypt") > -1:
+                cand[0] += 24
             # some text cost p
             if any([cand[1].find(f"-{n}") > -1 for n in range(9)]):
                 cand[0] += -5

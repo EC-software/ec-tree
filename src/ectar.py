@@ -1,5 +1,5 @@
 
-""" Add root to the db """
+""" EC tree - Aad Root to the db """
 
 import sys
 import ectcommon as co

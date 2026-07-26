@@ -1,5 +1,5 @@
 
-""" Initialise the db """
+""" EC tree - INItialise the db """
 
 import ectcommon as co
 
