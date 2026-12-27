@@ -2,11 +2,12 @@
 """ EC tree - SCan
     This is the one you run to find duplicates... """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 # History
 # ver. 0.1 Init working version
 # ver. 0.2 Handles if existing disk-files change
+# ver. 0.3 Handles if there are sub.sub dirs - not pritty, just skips them silently.
 
 import datetime
 import os
